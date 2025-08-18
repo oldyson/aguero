@@ -56,6 +56,7 @@
       const statusEl = document.getElementById('qrStatus');
       const resultEl = document.getElementById('qrResult');
       let scanTimer = null;
+      let hasNavigated = false;
 
       async function startStream(preferredFacingMode) {
         const constraints = { video: { facingMode: preferredFacingMode || 'environment' }, audio: false };
@@ -93,14 +94,55 @@
         }
       }
 
+      function stopStream() {
+        const stream = video.srcObject;
+        if (stream && typeof stream.getTracks === 'function') {
+          stream.getTracks().forEach(t => {
+            try { t.stop(); } catch (_) {}
+          });
+        }
+        video.srcObject = null;
+      }
+
+      function normalizeUrl(possible) {
+        try {
+          const u = new URL(possible);
+          if (u.protocol === 'http:' || u.protocol === 'https:') return u.toString();
+        } catch (_) {
+          // If it looks like a domain or starts with www., prepend https
+          if (/^(www\.|[\w-]+\.[a-z]{2,})(\/|$)/i.test(possible)) {
+            return 'https://' + possible.replace(/^www\./i, 'www.');
+          }
+        }
+        return null;
+      }
+
+      function openLink(url) {
+        const win = window.open(url, '_blank', 'noopener');
+        if (!win) {
+          // Popup blocked; navigate current tab as fallback
+          window.location.href = url;
+        }
+      }
+
       function onDetected(text) {
+        if (hasNavigated) return;
         stopScanning();
-        statusEl.textContent = 'QR detected!';
+        const maybeUrl = normalizeUrl(text);
+        if (maybeUrl) {
+          hasNavigated = true;
+          statusEl.textContent = 'Opening link…';
+          resultEl.textContent = maybeUrl;
+          resultEl.hidden = false;
+          if (navigator.vibrate) { navigator.vibrate(80); }
+          stopStream();
+          openLink(maybeUrl);
+          return;
+        }
+        statusEl.textContent = 'QR detected (not a link)';
         resultEl.textContent = text;
         resultEl.hidden = false;
-        if (navigator.vibrate) {
-          navigator.vibrate(100);
-        }
+        if (navigator.vibrate) { navigator.vibrate(100); }
       }
 
       function startScanning() {
