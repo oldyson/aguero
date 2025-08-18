@@ -23,6 +23,11 @@
   </header>
 
   <main class="main-content" role="main">
+    <button class="btn-camera" type="button">Open Camera</button>
+    <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none" />
+    <div id="cameraContainer" class="camera" aria-live="polite">
+      <video id="cameraVideo" autoplay playsinline muted></video>
+    </div>
     <h1 class="headline"><span class="highlight">Hitman</span> is coming.</h1>
     <a class="insta-link" href="https://www.instagram.com/hitammanis.kedaikopi/" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile hitammanis.kedaikopi">
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
@@ -38,6 +43,42 @@
       </svg>
     </a>
   </main>
+  <script>
+    (function () {
+      const button = document.querySelector('.btn-camera');
+      const video = document.getElementById('cameraVideo');
+      const container = document.getElementById('cameraContainer');
+      const fileInput = document.getElementById('cameraInput');
+
+      async function startStream(preferredFacingMode) {
+        const constraints = { video: { facingMode: preferredFacingMode || 'environment' }, audio: false };
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        video.srcObject = stream;
+        container.classList.add('active');
+      }
+
+      async function handleOpenCamera() {
+        const hasMediaDevices = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        if (hasMediaDevices) {
+          try {
+            // Try back camera first (mobile). Fallback to user/front if it fails.
+            await startStream('environment');
+          } catch (e1) {
+            try {
+              await startStream('user');
+            } catch (e2) {
+              // As a final fallback, open capture input (works on many mobile browsers)
+              fileInput.click();
+            }
+          }
+        } else {
+          fileInput.click();
+        }
+      }
+
+      button?.addEventListener('click', handleOpenCamera);
+    })();
+  </script>
 </body>
 
 </html>

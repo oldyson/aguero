@@ -47,6 +47,38 @@ body {
   gap: 32px;
 }
 
+.camera {
+  display: none;
+  width: min(720px, 90vw);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.camera.active { display: block; }
+
+.camera video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.btn-camera {
+  font: inherit;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 2px solid #16a34a; /* green-600 */
+  color: #16a34a;
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn-camera:hover {
+  background: #16a34a;
+  color: #ffffff;
+}
+
 .headline {
   font-size: clamp(28px, 8vw, 72px);
   line-height: 1;
