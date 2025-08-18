@@ -63,6 +63,23 @@ body {
   display: block;
 }
 
+.qr-status {
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+}
+
+.qr-result {
+  padding: 10px 12px;
+  border-left: 4px solid #16a34a;
+  background: #f0fdf4; /* green-50 */
+  color: #065f46; /* green-800 */
+  font-weight: 600;
+  word-break: break-word;
+  margin-top: 6px;
+}
+
 .btn-camera {
   font: inherit;
   font-weight: 700;
