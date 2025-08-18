@@ -15,21 +15,15 @@
   <header class="navbar">
     <nav aria-label="Primary">
       <ul class="navbar-links">
-        <li><a href="#">Home</a></li>
+        <li><a href="index.html">Home</a></li>
         <li><a href="#">About</a></li>
         <li><a href="#">Contacts</a></li>
+        <li><a href="ordering.html">Ordering</a></li>
       </ul>
     </nav>
   </header>
 
   <main class="main-content" role="main">
-    <button class="btn-camera" type="button">Open Camera</button>
-    <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none" />
-    <div id="cameraContainer" class="camera" aria-live="polite">
-      <video id="cameraVideo" autoplay playsinline muted></video>
-      <div id="qrStatus" class="qr-status">Arahkan kamera ke QR Code di meja kamu</div>
-      <div id="qrResult" class="qr-result" hidden></div>
-    </div>
     <h1 class="headline"><span class="highlight">Hitman</span> is coming.</h1>
     <a class="insta-link" href="https://www.instagram.com/hitammanis.kedaikopi/" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram profile hitammanis.kedaikopi">
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
@@ -45,155 +39,7 @@
       </svg>
     </a>
   </main>
-  <!-- Fallback QR decoder (used when BarcodeDetector is unavailable) -->
-  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-  <script>
-    (function () {
-      const button = document.querySelector('.btn-camera');
-      const video = document.getElementById('cameraVideo');
-      const container = document.getElementById('cameraContainer');
-      const fileInput = document.getElementById('cameraInput');
-      const statusEl = document.getElementById('qrStatus');
-      const resultEl = document.getElementById('qrResult');
-      let scanTimer = null;
-      let hasNavigated = false;
-
-      async function startStream(preferredFacingMode) {
-        const constraints = { video: { facingMode: preferredFacingMode || 'environment' }, audio: false };
-        const stream = await navigator.mediaDevices.getUserMedia(constraints);
-        video.srcObject = stream;
-        container.classList.add('active');
-        statusEl.textContent = 'Arahkan kamera ke QR Code di meja kamu';
-        resultEl.hidden = true;
-        startScanning();
-      }
-
-      async function handleOpenCamera() {
-        const hasMediaDevices = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-        if (hasMediaDevices) {
-          try {
-            // Try back camera first (mobile). Fallback to user/front if it fails.
-            await startStream('environment');
-          } catch (e1) {
-            try {
-              await startStream('user');
-            } catch (e2) {
-              // As a final fallback, open capture input (works on many mobile browsers)
-              fileInput.click();
-            }
-          }
-        } else {
-          fileInput.click();
-        }
-      }
-
-      function stopScanning() {
-        if (scanTimer) {
-          clearInterval(scanTimer);
-          scanTimer = null;
-        }
-      }
-
-      function stopStream() {
-        const stream = video.srcObject;
-        if (stream && typeof stream.getTracks === 'function') {
-          stream.getTracks().forEach(t => {
-            try { t.stop(); } catch (_) {}
-          });
-        }
-        video.srcObject = null;
-      }
-
-      function normalizeUrl(possible) {
-        try {
-          const u = new URL(possible);
-          if (u.protocol === 'http:' || u.protocol === 'https:') return u.toString();
-        } catch (_) {
-          // If it looks like a domain or starts with www., prepend https
-          if (/^(www\.|[\w-]+\.[a-z]{2,})(\/|$)/i.test(possible)) {
-            return 'https://' + possible.replace(/^www\./i, 'www.');
-          }
-        }
-        return null;
-      }
-
-      function openLink(url) {
-        const win = window.open(url, '_blank', 'noopener');
-        if (!win) {
-          // Popup blocked; navigate current tab as fallback
-          window.location.href = url;
-        }
-      }
-
-      function onDetected(text) {
-        if (hasNavigated) return;
-        stopScanning();
-        const maybeUrl = normalizeUrl(text);
-        if (maybeUrl) {
-          hasNavigated = true;
-          statusEl.textContent = 'Opening link…';
-          resultEl.textContent = maybeUrl;
-          resultEl.hidden = false;
-          if (navigator.vibrate) { navigator.vibrate(80); }
-          stopStream();
-          openLink(maybeUrl);
-          return;
-        }
-        statusEl.textContent = 'QR detected (not a link)';
-        resultEl.textContent = text;
-        resultEl.hidden = false;
-        if (navigator.vibrate) { navigator.vibrate(100); }
-      }
-
-      function startScanning() {
-        // Prefer native API if available
-        const NativeDetector = window.BarcodeDetector && new window.BarcodeDetector({ formats: ['qr_code'] });
-        if (NativeDetector) {
-          scanTimer = setInterval(async () => {
-            try {
-              if (video.readyState < 2) return;
-              const codes = await NativeDetector.detect(video);
-              if (codes && codes.length > 0) {
-                const value = codes[0].rawValue || (codes[0].rawValue === '' ? '' : null);
-                if (value !== null && value !== undefined) {
-                  onDetected(value);
-                }
-              }
-            } catch (_) {
-              // If native detection errors, fall back to jsQR
-              stopScanning();
-              startScanningFallback();
-            }
-          }, 250);
-        } else {
-          startScanningFallback();
-        }
-      }
-
-      function startScanningFallback() {
-        // jsQR fallback
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        scanTimer = setInterval(() => {
-          if (!window.jsQR) return; // library not yet loaded
-          if (video.readyState < 2) return;
-          const width = video.videoWidth;
-          const height = video.videoHeight;
-          if (!width || !height) return;
-          canvas.width = width;
-          canvas.height = height;
-          ctx.drawImage(video, 0, 0, width, height);
-          const imageData = ctx.getImageData(0, 0, width, height);
-          const code = window.jsQR(imageData.data, width, height, { inversionAttempts: 'dontInvert' });
-          if (code && code.data) {
-            onDetected(code.data);
-          }
-        }, 300);
-      }
-
-      button?.addEventListener('click', handleOpenCamera);
-    })();
-  </script>
+  
 </body>
 
 </html>

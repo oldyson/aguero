@@ -47,54 +47,7 @@ body {
   gap: 32px;
 }
 
-.camera {
-  display: none;
-  width: min(720px, 90vw);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-}
-
-.camera.active { display: block; }
-
-.camera video {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.qr-status {
-  padding: 8px 12px;
-  font-size: 14px;
-  color: #555;
-  text-align: center;
-}
-
-.qr-result {
-  padding: 10px 12px;
-  border-left: 4px solid #16a34a;
-  background: #f0fdf4; /* green-50 */
-  color: #065f46; /* green-800 */
-  font-weight: 600;
-  word-break: break-word;
-  margin-top: 6px;
-}
-
-.btn-camera {
-  font: inherit;
-  font-weight: 700;
-  padding: 10px 16px;
-  border-radius: 8px;
-  border: 2px solid #16a34a; /* green-600 */
-  color: #16a34a;
-  background: transparent;
-  cursor: pointer;
-}
-
-.btn-camera:hover {
-  background: #16a34a;
-  color: #ffffff;
-}
+ 
 
 .headline {
   font-size: clamp(28px, 8vw, 72px);
@@ -125,5 +78,80 @@ body {
 .insta-link svg {
   width: 40px;
   height: 40px;
+}
+/* Form styles */
+/* Bigger form styles */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 600px; /* make wider */
+}
+
+label {
+  font-weight: 600;
+  font-size: 2rem !important; /* force double size */
+  color: #000000;
+}
+
+input[type="text"] {
+  padding: 24px 28px;
+  border: 2px solid #000000;
+  border-radius: 12px;
+  font-size: 2rem !important; /* force double size */
+  font-family: inherit;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.2);
+}
+input[type="number"] {
+  padding: 16px;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  font-size: 2rem;
+  font-family: inherit;
+  outline: none;
+  width: 120px; /* enough for 2 digits */
+  text-align: center; /* center the numbers */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input[type="number"]:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.2);
+}
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* space between label and input */
+}
+
+.form-row label {
+  font-weight: 600;
+  font-size: 2rem;
+  color: #000000;
+  white-space: nowrap; /* keep text in one line */
+}
+
+.form-row input[type="number"] {
+  padding: 12px;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  font-size: 2rem;
+  font-family: inherit;
+  outline: none;
+  width: 80px; /* enough for 2 digits */
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-row input[type="number"]:focus {
+  border-color: #000000;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.2);
 }
 
