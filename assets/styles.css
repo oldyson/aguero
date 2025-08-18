@@ -2,7 +2,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: "Nata Sans", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
   background-color: #ffffff;
   color: #000000;
 }
@@ -35,12 +35,18 @@ body {
 /* Content */
 .main-content {
   padding: 32px 24px;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
 }
 
 .headline {
-  font-size: 40px;
-  line-height: 1.2;
-  margin: 24px 0 0 0;
+  font-size: clamp(28px, 8vw, 72px);
+  line-height: 1.1;
+  margin: 0;
+  text-align: center;
   color: #000000; /* black font */
   background-color: #ffffff; /* white background */
 }
+
