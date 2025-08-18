@@ -27,7 +27,7 @@
     <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none" />
     <div id="cameraContainer" class="camera" aria-live="polite">
       <video id="cameraVideo" autoplay playsinline muted></video>
-      <div id="qrStatus" class="qr-status">Point your camera at a QR code…</div>
+      <div id="qrStatus" class="qr-status">Arahkan kamera ke QR Code di meja kamu</div>
       <div id="qrResult" class="qr-result" hidden></div>
     </div>
     <h1 class="headline"><span class="highlight">Hitman</span> is coming.</h1>
@@ -63,7 +63,7 @@
         const stream = await navigator.mediaDevices.getUserMedia(constraints);
         video.srcObject = stream;
         container.classList.add('active');
-        statusEl.textContent = 'Point your camera at a QR code…';
+        statusEl.textContent = 'Arahkan kamera ke QR Code di meja kamu';
         resultEl.hidden = true;
         startScanning();
       }
