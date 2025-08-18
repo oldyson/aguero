@@ -50,3 +50,9 @@ body {
   background-color: #ffffff; /* white background */
 }
 
+.headline .highlight {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 0 0.2em;
+}
+
