@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Navbar Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Nata+Sans:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <nav aria-label="Primary">
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contacts</a></li>
+        <li><a href="ordering.html">Ordering</a></li>
+        <li><a href="kitchen.html">Kitchen</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content" role="main">
+    <h2>Please insert your text</h2>
+    <form action="submit.html" method="post">
+        <textarea id="userText" name="userText" rows="5" cols="40" placeholder="Type your text here..."></textarea>
+        <br><br>
+        <button type="submit">Submit</button>
+      </form>
+      </main>
+      <script>
+      (function() {
+        const form = document.querySelector('form');
+        const textarea = document.getElementById('userText');
+        let isSubmitted = false;
+
+        function hasUnsentData() {
+          return !isSubmitted && textarea && textarea.value.trim().length > 0;
+        }
+
+        window.addEventListener('beforeunload', function(e) {
+          if (hasUnsentData()) {
+            e.preventDefault();
+            e.returnValue = '';
+          }
+        });
+
+        // Clear form values on explicit page reload so data is not retained
+        window.addEventListener('pageshow', function() {
+          if (!isSubmitted) {
+            try {
+              const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+              const isReload = navEntry ? navEntry.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
+              if (isReload) {
+                if (form) form.reset();
+                if (textarea) textarea.value = '';
+              }
+            } catch (_) {
+              if (form) form.reset();
+              if (textarea) textarea.value = '';
+            }
+          }
+        });
+
+        if (form) {
+          form.setAttribute('autocomplete', 'off');
+          form.addEventListener('submit', function() {
+            isSubmitted = true;
+          });
+        }
+      })();
+      </script>
+
+</body>
+
+</html>

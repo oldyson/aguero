@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Nata+Sans:wght@100..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <nav aria-label="Primary">
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contacts</a></li>
+        <li><a href="ordering.html">Ordering</a></li>
+        <li><a href="kitchen.html">Kitchen</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <h1 class="headline"><span class="highlight">Kitchen</span> Orders</h1>
+    <p>Nomor meja dikirim ke dapur.</p>
+    <p><strong>Table Number:</strong> <span id="kitchenTable"></span></p>
+  </main>
+
+  <script>
+    // Extract table number from query params (simulated)
+    const params = new URLSearchParams(window.location.search);
+    const tableNum = params.get("table");
+    document.getElementById("kitchenTable").textContent = tableNum || "Tidak ada nomor meja";
+  </script>
+
+</body>
+</html>

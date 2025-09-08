@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .result-spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid #ddd;
+      border-top-color: #333;
+      border-radius: 50%;
+      animation: resultSpin 1s linear infinite;
+      margin-top: 8px;
+    }
+    @keyframes resultSpin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <main class="main-content">
+    <h1>Pesanan Anda</h1>
+    <p>Nomor meja Anda adalah: <span id="tableResult"></span></p>
+    <p>Anda akan diarahkan ke halaman menu </p>
+    <div class="result-spinner" role="status" aria-label="Memuat"></div>
+  </main>
+  
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const tableNum = params.get("table");
+    document.getElementById("tableResult").textContent = tableNum || "Tidak ada nomor meja";
+    setTimeout(function () {  
+      window.location.href = "menu_selection.php";
+    }, 5000);
+  </script>
+</body>
+</html>
